@@ -119,6 +119,22 @@ header.nav{position:absolute;left:0;right:0;z-index:40;padding-top:22px}
 
 /* ABOUT */
 .about{background:#fff;border-radius:var(--r-lg)}
+.cert{margin-top:56px;display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:48px;align-items:center;padding:28px;border:1px solid rgba(18,48,18,.1);border-radius:var(--r-lg);background:#fbfcf6}
+.cert-img{position:relative;border:0;padding:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(18,48,18,.14)}
+.cert-img img{display:block;width:100%;height:auto;transition:transform .4s}
+.cert-img:hover img{transform:scale(1.03)}
+.cert-img span{position:absolute;right:12px;bottom:12px;background:var(--forest);color:#fff;font-size:12px;padding:7px 12px;border-radius:99px}
+.cert h3{font-size:clamp(24px,3vw,34px);font-weight:500;margin:14px 0 12px;line-height:1.15}
+.cert h3 .serif{color:var(--leaf)}
+.cert p{color:var(--sage);line-height:1.6;max-width:560px}
+.cert dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:22px 0 0}
+.cert dt{font-size:12px;color:var(--sage)}.cert dd{margin:2px 0 0;font-weight:600;color:var(--ink)}
+.certm{position:fixed;inset:0;z-index:9999;background:rgba(8,20,8,.88);display:none;place-items:center;padding:20px}
+.certm.on{display:grid}
+.certm img{max-width:min(1240px,100%);max-height:calc(100vh - 40px);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.certm .x{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--forest);font-size:26px;cursor:pointer}
+@media(max-width:760px){.cert{grid-template-columns:1fr;gap:26px;padding:18px;margin-top:40px}}
+
 .split{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end}
 .about h2{margin-top:18px}
 .about h2 .serif{display:block;color:var(--leaf)}
@@ -549,6 +565,7 @@ footer{background:var(--forest);color:#c9d6c1;margin-top:110px;border-radius:var
       <span class="mark">ICARDA <span>Agricultural Research<br>in the Dry Areas</span></span>
       <span class="mark">IATF 2025 <span>AfCFTA<br>Marketplace</span></span>
       <span class="mark">RC 7251206 <span>CAC Registered<br>Company</span></span>
+      <a class="mark" href="#compliance" style="text-decoration:none">SCUML <span>EFCC Registered<br>SC 311002020</span></a>
     </div>
   </div>
 </div>
@@ -576,6 +593,15 @@ footer{background:var(--forest);color:#c9d6c1;margin-top:110px;border-radius:var
       <article class="rv"><img decoding="async" src="assets/silo-400.webp" srcset="assets/silo-200.webp 200w, assets/silo-400.webp 400w, assets/silo-640.webp 640w" sizes="(max-width:640px) 90vw, (max-width:1020px) 45vw, 290px" loading="lazy" alt="Processing silos"><div><span class="n">02</span><h3>Agro-Processing</h3><p>Cleaning, processing, packaging and branding of produce for local and export markets.</p></div></article>
       <article class="rv"><img decoding="async" src="assets/sacks-400.webp" srcset="assets/sacks-200.webp 200w, assets/sacks-400.webp 400w, assets/sacks-640.webp 640w" sizes="(max-width:640px) 90vw, (max-width:1020px) 45vw, 290px" loading="lazy" alt="Bagged produce ready for shipping"><div><span class="n">03</span><h3>Distribution &amp; Export</h3><p>Premium raw and processed commodities supplied through an efficient supply chain.</p></div></article>
       <article class="rv"><img decoding="async" src="assets/training-400.webp" srcset="assets/training-200.webp 200w, assets/training-400.webp 400w, assets/training-640.webp 640w" sizes="(max-width:640px) 90vw, (max-width:1020px) 45vw, 290px" loading="lazy" alt="Farmer training session"><div><span class="n">04</span><h3>Consultancy &amp; Training</h3><p>Advisory and capacity building for farmers, cooperatives and agribusinesses.</p></div></article>
+    </div>
+    <div class="cert rv" id="compliance">
+      <button class="cert-img" onclick="certOpen()" aria-label="View SCUML certificate full size"><img decoding="async" src="assets/scuml-800.webp" srcset="assets/scuml-400.webp 400w, assets/scuml-800.webp 800w, assets/scuml-1240.webp 1240w" sizes="(max-width:760px) 90vw, 420px" loading="lazy" alt="SCUML Certificate of Registration for DOOTS Nutod Nigeria Limited"><span>View certificate</span></button>
+      <div>
+        <span class="tag">Licensed &amp; Compliant</span>
+        <h3>Registered with <span class="serif">SCUML (EFCC)</span></h3>
+        <p>DOOTS Nutod Nigeria Limited is registered with the Special Control Unit Against Money Laundering under Section 17(2)(a) of the Money Laundering (Prevention and Prohibition) Act, 2022. Every payment on this platform runs through a verified, compliant business.</p>
+        <dl><div><dt>Registration no.</dt><dd>SC 311002020</dd></div><div><dt>Issued</dt><dd>16 June 2025</dd></div><div><dt>CAC</dt><dd>RC 7251206</dd></div></dl>
+      </div>
     </div>
   </div>
 </section>
@@ -727,6 +753,7 @@ footer{background:var(--forest);color:#c9d6c1;margin-top:110px;border-radius:var
     <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px"><button class="btn btn-line" id="mmore" onclick="mediaMore()">See more</button><button class="btn btn-line" id="mless" onclick="mediaLess()">Show less</button></div>
   </div>
 </section>
+<div class="certm" id="certm" role="dialog" aria-modal="true" aria-label="SCUML certificate" onclick="if(event.target===this)certClose()"><button class="x" onclick="certClose()" aria-label="Close">&times;</button><img id="certBig" alt="SCUML Certificate of Registration, DOOTS Nutod Nigeria Limited, RN SC 311002020"></div>
 <div class="lbox" id="lbox" role="dialog" aria-modal="true" aria-label="Media viewer">
   <button class="lb-x" onclick="lbClose()" aria-label="Close">&times;</button>
   <button class="lb-nav lb-prev" onclick="lbGo(-1)" aria-label="Previous">&#8249;</button>
@@ -842,7 +869,7 @@ const fmt=n=>'₦'+Math.round(+n||0).toLocaleString('en-NG');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^(https:\/\/|assets\/)[^\s"'<>]+$/.test(u||'')?u:'';
-const IMGW={"cashew":[200,400,617],"cashew_hand":[200,400,617],"cassava":[200,400,640],"cocoa":[200,400,640],"cocoa_tree":[200,400,640],"drone":[200,400,640],"expo":[200,400,640],"farmer":[200,400,600],"field":[480,960,1440],"founder":[400,640,960],"greenhouse":[200,400,640],"hero":[480,960,1440,1920],"maize":[200,400,640],"maize_white":[200,400,640],"palm":[200,400,640],"pepper":[200,400,640],"pineapple":[200,400,640],"sacks":[200,400,640],"seedlings":[200,400,640],"sesame":[200,400,640],"silo":[200,400,640],"sorghum":[200,400,640],"soya":[200,400,640],"tomato":[200,400,640],"trade":[200,400,640],"training":[200,400,640]};
+const IMGW={"cashew":[200,400,617],"cashew_hand":[200,400,617],"cassava":[200,400,640],"cocoa":[200,400,640],"cocoa_tree":[200,400,640],"drone":[200,400,640],"expo":[200,400,640],"farmer":[200,400,600],"field":[480,960,1440],"founder":[400,640,960],"greenhouse":[200,400,640],"hero":[480,960,1440,1920],"maize":[200,400,640],"maize_white":[200,400,640],"palm":[200,400,640],"pepper":[200,400,640],"pineapple":[200,400,640],"sacks":[200,400,640],"scuml":[400,800,1240],"seedlings":[200,400,640],"sesame":[200,400,640],"silo":[200,400,640],"sorghum":[200,400,640],"soya":[200,400,640],"tomato":[200,400,640],"trade":[200,400,640],"training":[200,400,640]};
 function rs(path,sizes){path=safeUrl(path);const n=path.replace(/^assets\/|\.jpg$/g,'');const w=IMGW[n];if(!w)return `src="${esc(path)}"`;return `src="assets/${n}-${w[Math.min(1,w.length-1)]}.webp" srcset="${w.map(x=>`assets/${n}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}"`}
 const img=(p,cls='')=>pimg(p)?`<img ${rs(pimg(p),'(max-width:640px) 45vw, (max-width:1020px) 30vw, 290px')} alt="${esc(p.name)}" loading="lazy" decoding="async" class="${cls}">`:`<div class="ph-none ${cls}"><div>${ICON_CASHEW}<span>Photo coming soon</span></div></div>`;
 const FALLBACK_IMG={'raw-cashew-nuts':'assets/cashew.jpg','cassava-tubers':'assets/cassava.jpg'};
@@ -1320,6 +1347,9 @@ function renderMedia(){
 function mediaMore(){MG.shown+=12;renderMedia()}
 function mediaLess(){MG.shown=12;renderMedia();const g=document.getElementById('mtabs');const y=g.getBoundingClientRect().top+scrollY-100;if(y<scrollY)scrollTo({top:y,behavior:'smooth'})}
 $('#mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MG.cat=b.dataset.c;MG.shown=12;document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));renderMedia()});
+function certOpen(){const b=$('#certBig');if(!b.src)b.src='assets/scuml-1240.webp';$('#certm').classList.add('on');document.body.style.overflow='hidden'}
+function certClose(){$('#certm').classList.remove('on');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#certm').classList.contains('on'))certClose()});
 function lbOpen(i){MG.i=i;[...PLAYING].forEach(vStop);lbShow();$('#lbox').classList.add('on');document.body.style.overflow='hidden'}
 function lbShow(){const m=MG.list[MG.i];if(!m)return;
   $('#lbStage').innerHTML=m.t==='v'?`<video src="media/${m.f}.mp4" poster="${mPoster(m)}" controls autoplay muted loop playsinline></video>`:`<img src="media/${m.f}-1080.webp" alt="${esc(m.cap)}">`;
